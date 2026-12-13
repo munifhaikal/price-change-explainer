@@ -95,7 +95,7 @@ its settings and a log of AI calls in `%APPDATA%\PriceChangeExplainer\`. To chan
 
 ## Demo video
 
-PASTE_VIDEO_HERE
+https://github.com/user-attachments/assets/013874d7-cf41-4c3e-8931-f6a5476c6f4d
 
 ## Architecture
 ![Architecture](docs/architecture.png)
