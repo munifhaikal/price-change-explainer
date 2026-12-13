@@ -1,0 +1,8 @@
+# Runs the course's legacy SAP kit on port 8081 instead of 8080, because
+# another project on this machine already uses 8080.
+# It changes nothing in the kit: it is passed as a second compose file.
+#   docker compose -f "<kit>\docker-compose.yml" -f tools\legacy-port-override.yml up -d
+services:
+  sap:
+    ports: !override
+      - "8081:8080"

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-token" content="{{TOKEN}}">
+<title>Price Change Explainer</title>
+<link rel="icon" href="data:,">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="signed-in">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">P</span><span>Price Change Explainer<small>Product cost, year on year</small></span></div>
+  <nav class="nav-tabs" aria-label="Main">
+    <a href="/" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9M15 6h5v5"/></svg>Explain a product</a>
+    <button id="open-settings" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M13 4.5v5M11 14.5v5"/></svg>Settings</button>
+  </nav>
+  <button type="button" class="theme-switch" role="switch" aria-checked="false" data-theme-switch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>Dark mode<span class="knob" aria-hidden="true"></span></button>
+</aside>
+
+<main class="container">
+  <div class="page-head"><div><h1>Why did the cost change?</h1><p>Choose a product to see what its materials cost last year and today, and the reasons suppliers gave.</p></div></div>
+
+  <section class="card" aria-labelledby="pick-label">
+    <label id="pick-label" for="product">Product</label>
+    <div class="ask">
+      <select id="product" disabled><option>Loading products…</option></select>
+      <button id="ask" class="btn btn-primary" type="button" disabled>Explain the change</button>
+    </div>
+    <p id="data-note" class="hint"></p>
+  </section>
+
+  <div id="message" class="banner" role="status" hidden></div>
+
+  <section id="result" hidden>
+    <div class="result-head">
+      <h2 id="r-title"></h2>
+      <details id="r-checks" class="checks"><summary></summary><ul></ul></details>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span>Last year</span><b id="k-old"></b><small id="d-old"></small></div>
+      <div class="tile"><span>Today in SAP</span><b id="k-new"></b><small id="d-new"></small></div>
+      <div class="tile"><span>Change for each unit</span><b id="k-delta"></b><small id="k-pct"></small></div>
+    </div>
+
+    <section class="card" aria-labelledby="ai-h">
+      <h2 id="ai-h">In short</h2>
+      <div id="ai-loading" class="loading" role="status" hidden><span class="spinner" aria-hidden="true"></span>Reading the supplier remarks. This takes about 20 seconds.</div>
+      <div id="ai-body"></div>
+    </section>
+
+    <section class="card flush" aria-labelledby="items-h">
+      <div class="card-head"><h2 id="items-h">Items that changed</h2><p class="muted">Calculated from the SAP export and last year's costing sheet. Open an item to see the reasons and supplier prices.</p></div>
+      <div class="table-scroll">
+        <table id="items">
+          <thead><tr><th>Item</th><th class="num">Last year</th><th class="num">Today</th><th class="num">Change</th><th>Share of the change</th><th>Reason</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="flags-h">
+      <details><summary id="flags-h">Data warnings</summary><ul id="flags" class="feed"></ul></details>
+    </section>
+    <p id="ai-note" class="muted"></p>
+  </section>
+</main>
+
+<dialog id="setup" aria-labelledby="setup-h">
+  <form id="setup-form" method="dialog">
+    <h2 id="setup-h">Set up the explainer</h2>
+    <p class="muted">Your key is stored only on this computer, in your user folder. The AI service charges your own account.</p>
+
+    <label for="key">OpenAI API key <span class="req">(required)</span></label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+    <p class="hint">Get a key at <span class="mono">platform.openai.com/api-keys</span>. <span id="key-saved"></span></p>
+    <div class="row">
+      <button id="test-key" type="button" class="btn">Test key</button>
+      <span id="key-result" role="status"></span>
+    </div>
+
+    <details>
+      <summary>Advanced</summary>
+      <label for="model">Model</label>
+      <input id="model" type="text" spellcheck="false">
+    </details>
+
+    <fieldset>
+      <legend>Where are the legacy system's files?</legend>
+      <label for="exports">Folder with the SAP export files</label>
+      <div class="row">
+        <input id="exports" type="text" spellcheck="false">
+        <button type="button" class="btn pick" data-target="exports">Browse…</button>
+      </div>
+      <p id="exports-check" class="hint" role="status"></p>
+      <label for="company">Folder with the company's Excel files</label>
+      <div class="row">
+        <input id="company" type="text" spellcheck="false">
+        <button type="button" class="btn pick" data-target="company">Browse…</button>
+      </div>
+      <p id="company-check" class="hint" role="status"></p>
+      <label class="check"><input id="use-sample" type="checkbox"> Use sample data instead (3 example products, no folders needed)</label>
+    </fieldset>
+
+    <p id="setup-error" class="error" role="alert"></p>
+    <div class="row end">
+      <button id="setup-cancel" type="button" class="btn">Cancel</button>
+      <button id="setup-save" type="button" class="btn btn-primary" disabled>Save and start</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

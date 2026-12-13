@@ -1,0 +1,34 @@
+# Secrets and local settings
+.env
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build output and installers
+build/
+dist/
+*.exe
+*.spec.bak
+
+# Data that must never be committed (the company's files and anything generated from them)
+exports/
+company_files/
+data/
+*.sqlite
+*.db
+backups/
+legacy-sap-image.tar
+
+# Other tooling (kept from SUBMISSION.md section 2)
+node_modules/
+.nuxt/
+.output/
+.data/
+
+# sample_data/ is the small fictional set cut by sample_data/make_sample.py; it is meant to be committed
+!sample_data/exports/
+!sample_data/company_files/

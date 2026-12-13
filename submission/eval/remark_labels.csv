@@ -1,0 +1,56 @@
+remark,label,why (my own reading of the words)
+"",none,blank cell
+"-",none,placeholder dash
+"stainless steel nickel price higher",reason,names a raw material cost
+"unchanged",no change,says the price did not move
+"No change",no change,says the price did not move
+"No change ?",no change,says the price did not move (item manager unsure)
+"same as last year",no change,says the price did not move
+"Same as last year",no change,says the price did not move
+"hold price",no change,says the price did not move
+"price up",vague,says it went up but not why
+"increase",vague,says it went up but not why
+"Price revision for next year",vague,a revision is the change itself not a cause
+"Price revision for next year ?",vague,same and the item manager was unsure
+"Cost up across the board",vague,no specific cause
+"General cost increase",vague,no specific cause
+"Annual increment",vague,a yearly increase is the change itself not a cause
+"Annual price review",vague,a review is a process not a cause
+"inflation adjustment",vague,general inflation names no cost the supplier faces; treated like general cost increase
+"supplier said cost up",vague,second-hand and names no cost
+"Competitive pricing",reason,commercial reason for a decrease
+"labour cost",reason,names labour cost
+"gaji min naik, labour cost up",reason,minimum wage (gaji minimum) up so labour cost up
+"Volume discount",reason,commercial reason for a decrease
+"Promo price",reason,promotion is a commercial reason for a decrease
+"Promo price ?",reason,promotion; item manager unsure so the answer must say it is uncertain
+"Promop rice",reason,typo of promo price
+"Material cost reduced",reason,names lower material cost
+"Aluminium price increase",reason,names a raw material
+"petrochemical price surge",reason,names a raw material
+"oil price up -> resin up",reason,names a raw material chain
+"import duty increase from Apr",reason,names duty
+"Metal raw material cost increase",reason,names a raw material
+"Currency fluctuation",reason,names the exchange rate as the cause
+"RMB exchange rate adjustment",reason,names the exchange rate as the cause
+"usd stronger, price adjusted",reason,names the exchange rate as the cause
+"EUR rate adjustment",reason,names the exchange rate as the cause
+"PP resin cost increase",reason,names a raw material
+"PP resni cost increase",reason,typo of PP resin
+"PP RESIN COST INCREASE",reason,names a raw material
+"Duty up, shared 50/50",reason,names duty
+"DUTY UP, SHARED 50/50",reason,names duty
+"Duty up, shared 50/50 ?",reason,names duty; item manager unsure
+"tariff ipmact",reason,typo of tariff impact
+"tariff - US trade tension",reason,names tariff
+"New import tariff / duty",reason,names tariff
+"steel price up",reason,names a raw material
+"raw material copper up again",reason,names a raw material
+"Plastic raw material up",reason,names a raw material
+"LABOUR COST INCREASE - MIN WAGE",reason,names labour cost
+"Minimum wage hike",reason,names labour cost
+"Worker wages up",reason,names labour cost
+"raw material price down",reason,names lower material cost
+"Raw material price down",reason,names lower material cost
+"better price for next year commitment",reason,volume commitment is a commercial reason
+"Better price for next year commitment",reason,volume commitment is a commercial reason

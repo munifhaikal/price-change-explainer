@@ -1,0 +1,56 @@
+
+200010 INDUCTION COOKER 2000W: total +2.6109 MYR
+  100018 AIR FRYER BASKET             explained (some steps blank) R25 R27 R29 R30 R31 R32 R33 R34
+  100017 HEATING ELEMENT MICA         explained (some steps blank) R17 R18 R19 R21 R22
+  100013 ALUMINIUM HEAT PLATE         explained (some steps blank) R15
+  100012 COPPER HEATING COIL 1500W    no reason recorded   
+  100033 TEMPERED GLASS LID           partly explained     R68
+  100021 THERMOSTAT 85C               explained            R39 R40 R41 R42
+  100036 POLYFOAM INSERT              explained (some steps blank) R78 R79 R80 R81 R82 R83
+  100006 NYLON HANDLE                 partly explained     R1 R3
+  100048 THERMAL PASTE                no reason recorded   
+  100029 RELAY 16A                    explained            R61 R62 R63
+  100022 THERMAL FUSE 192C            partly explained     R47 R50
+  100028 NTC TEMPERATURE SENSOR       partly explained     R57
+  100049 CERAMIC INSULATOR            no reason recorded   
+  100046 WASHER 4MM                   partly explained     R89
+
+200011 WATER DISPENSER HOT/COLD: total +0.4965 MYR
+  100012 COPPER HEATING COIL 1500W    no reason recorded   
+  100020 PCB CONTROLLER               partly explained     R60
+  100004 PC TRANSPARENT LID           explained            R13 R16 R17
+  100014 NON-STICK COATED PAN         partly explained     R45
+  100030 POWER CORD 3-PIN 1.5M        explained            R72 R73 R74
+  100002 PP HOUSING LOWER             explained (some steps blank) R8 R9
+  100001 PP HOUSING UPPER             explained            R1 R2 R3
+  100005 SILICONE SEAL RING           explained (some steps blank) R22 R23 R24
+  100016 NICKEL PLATED PLUG PIN       no reason recorded   
+  100006 NYLON HANDLE                 partly explained     R27 R29
+  100048 THERMAL PASTE                no reason recorded   
+  100031 INTERNAL WIRE HARNESS        partly explained     R78 R80
+  100007 RUBBER FOOT                  partly explained     R33 R34
+  100022 THERMAL FUSE 192C            partly explained     R65 R68
+  100049 CERAMIC INSULATOR            no reason recorded   
+  100044 SCREW M3X8                   partly explained     R90 R91 R93
+  100042 BARCODE STICKER              explained            R88
+  100041 RATING LABEL                 explained            R86
+
+200012 SLOW COOKER 3.5L: total +5.0906 MYR
+  100018 AIR FRYER BASKET             explained (some steps blank) R53 R55 R57 R58 R59 R60 R61 R62
+  100009 INNER POT STAINLESS 304      partly explained     R16 R19 R20 R21 R22 R24
+  100017 HEATING ELEMENT MICA         explained (some steps blank) R45 R46 R47 R49 R50
+  100013 ALUMINIUM HEAT PLATE         explained (some steps blank) R31
+  100033 TEMPERED GLASS LID           partly explained     R93
+  100004 PC TRANSPARENT LID           explained            R1 R4 R5
+  100014 NON-STICK COATED PAN         partly explained     R33
+  100021 THERMOSTAT 85C               explained            R67 R68 R69 R70
+  100035 CORRUGATED CARTON 5-PLY      explained (some steps blank) R100 R103
+  100005 SILICONE SEAL RING           explained (some steps blank) R10 R11 R12
+  100016 NICKEL PLATED PLUG PIN       no reason recorded   
+  100048 THERMAL PASTE                no reason recorded   
+  100031 INTERNAL WIRE HARNESS        partly explained     R85 R87
+  100027 TRIAC BTA16                  no reason recorded   
+  100028 NTC TEMPERATURE SENSOR       partly explained     R81
+  100045 SELF TAP SCREW 3X10          explained            R116 R117 R118
+  100049 CERAMIC INSULATOR            no reason recorded   
+  100044 SCREW M3X8                   partly explained     R109 R110 R112

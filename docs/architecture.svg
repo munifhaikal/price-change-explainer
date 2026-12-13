@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b4252"/>
+    </marker>
+    <style>
+      .t { font-size: 15px; fill: #1d2330; }
+      .s { font-size: 12.5px; fill: #4a5263; }
+      .h { font-size: 17px; font-weight: 600; fill: #1d2330; }
+      .m { font-size: 12px; font-family: Consolas, monospace; fill: #2e3440; }
+      .line { stroke: #3b4252; stroke-width: 1.8; fill: none; marker-end: url(#a); }
+      .dash { stroke: #3b4252; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; marker-end: url(#a); }
+      .badge { fill: #b42318; }
+      .bt { font-size: 12px; font-weight: 700; fill: #fff; }
+    </style>
+  </defs>
+  <rect width="1400" height="960" fill="#ffffff"/>
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#1d2330">Price Change Explainer: architecture and data flow (Scenario 1)</text>
+  <text x="30" y="64" class="s">Grey = legacy system, read only (never changed, no database connection). Blue = new. Red numbers = protection points.</text>
+
+  <!-- Legacy -->
+  <rect x="30" y="90" width="300" height="560" rx="10" fill="#eef0f3" stroke="#9aa3b2" stroke-width="1.5"/>
+  <text x="48" y="118" class="h">Legacy system (read only)</text>
+  <text x="48" y="138" class="s">Display-only SAP; only its exported files</text>
+  <rect x="48" y="155" width="264" height="190" rx="8" fill="#fff" stroke="#9aa3b2"/>
+  <text x="62" y="178" class="t" font-weight="600">SAP export folder</text>
+  <text x="62" y="200" class="m">SAP_EXPORT_BOM.csv</text>
+  <text x="62" y="220" class="m">SAP_EXPORT_COSTED_BOM.csv</text>
+  <text x="62" y="240" class="m">SAP_EXPORT_PRICE_CONDITIONS.csv</text>
+  <text x="62" y="260" class="m">SE16_MARA.txt  (items)</text>
+  <text x="62" y="280" class="m">SE16_LFA1.txt  (suppliers)</text>
+  <text x="62" y="300" class="m">SE16_TCURR.txt (exchange rates)</text>
+  <text x="62" y="328" class="s">';' fields, decimal comma, page headers</text>
+  <rect x="48" y="360" width="264" height="150" rx="8" fill="#fff" stroke="#9aa3b2"/>
+  <text x="62" y="383" class="t" font-weight="600">Company Excel folder</text>
+  <text x="62" y="405" class="m">price_lists/PriceList_*.xlsx</text>
+  <text x="62" y="425" class="s">one per item: supplier prices, dates,</text>
+  <text x="62" y="442" class="s">remarks (the reasons), 2027 quotes</text>
+  <text x="62" y="466" class="m">Old Product Bom/OldBOM_*.xlsx</text>
+  <text x="62" y="486" class="s">last year's cost per product</text>
+  <rect x="48" y="525" width="264" height="105" rx="8" fill="#fff" stroke="#9aa3b2" stroke-dasharray="5 4"/>
+  <text x="62" y="548" class="t" font-weight="600">sample_data/ (in the repo</text>
+  <text x="62" y="566" class="t" font-weight="600">and the installer)</text>
+  <text x="62" y="588" class="s">3 products cut by make_sample.py,</text>
+  <text x="62" y="606" class="s">same layout, read only</text>
+
+  <!-- New system -->
+  <rect x="370" y="90" width="700" height="560" rx="10" fill="#eaf1fb" stroke="#1f5fbf" stroke-width="1.5"/>
+  <text x="388" y="118" class="h">New: Price Change Explainer (Python, on the user's PC, 127.0.0.1 only)</text>
+
+  <g>
+    <rect x="390" y="140" width="320" height="62" rx="8" fill="#fff" stroke="#1f5fbf"/>
+    <text x="404" y="163" class="t" font-weight="600">1  Read the files safely</text>
+    <text x="404" y="184" class="m">safe_files.py  ingest/sap.py, sap_tables.py,</text>
+    <text x="404" y="198" class="m">excel.py, price_lists.py, old_bom.py</text>
+
+    <rect x="390" y="217" width="320" height="62" rx="8" fill="#fff" stroke="#1f5fbf"/>
+    <text x="404" y="240" class="t" font-weight="600">2  Clean (code, never by hand)</text>
+    <text x="404" y="261" class="m">clean/normalize.py, suppliers.py,</text>
+    <text x="404" y="275" class="m">remarks.py: reason/vague/blank/suspicious</text>
+
+    <rect x="390" y="294" width="320" height="62" rx="8" fill="#fff" stroke="#1f5fbf"/>
+    <text x="404" y="317" class="t" font-weight="600">3  Link items, suppliers, remarks; flag</text>
+    <text x="404" y="338" class="m">link.py  (conflicts, unmatched suppliers,</text>
+    <text x="404" y="352" class="m">no reply, unreadable values)</text>
+
+    <rect x="390" y="371" width="320" height="62" rx="8" fill="#fff" stroke="#1f5fbf"/>
+    <text x="404" y="394" class="t" font-weight="600">4  Cost and compare (all maths in code)</text>
+    <text x="404" y="415" class="m">costing.py (SAP CS03 rule)  compare.py</text>
+    <text x="404" y="429" class="m">checked against CS03 and Old Product Bom</text>
+
+    <rect x="740" y="140" width="310" height="62" rx="8" fill="#fff" stroke="#1f5fbf"/>
+    <text x="754" y="163" class="t" font-weight="600">5  Build the AI input</text>
+    <text x="754" y="184" class="m">ai/payload.py: changed items only,</text>
+    <text x="754" y="198" class="m">remarks as data with ids R1, R2, ...</text>
+
+    <rect x="740" y="217" width="310" height="62" rx="8" fill="#fff" stroke="#1f5fbf"/>
+    <text x="754" y="240" class="t" font-weight="600">6  Call the AI</text>
+    <text x="754" y="261" class="m">ai/client.py + prompts/explain_v2.md</text>
+    <text x="754" y="275" class="m">timeout 45 s, 2 retries, JSON schema</text>
+
+    <rect x="740" y="294" width="310" height="62" rx="8" fill="#fff" stroke="#1f5fbf"/>
+    <text x="754" y="317" class="t" font-weight="600">7  Check the answer against the data</text>
+    <text x="754" y="338" class="m">ai/explain.py verify(): id exists, quote is</text>
+    <text x="754" y="352" class="m">the remark, status is reason; verdict by code</text>
+
+    <rect x="740" y="371" width="310" height="62" rx="8" fill="#fff" stroke="#1f5fbf"/>
+    <text x="754" y="394" class="t" font-weight="600">8  Show it</text>
+    <text x="754" y="415" class="m">web/server.py, serialize.py, static/</text>
+    <text x="754" y="429" class="m">each reason: file, sheet, row</text>
+  </g>
+  <path class="line" d="M550,202 L550,215"/>
+  <path class="line" d="M550,279 L550,292"/>
+  <path class="line" d="M550,356 L550,369"/>
+  <path class="line" d="M710,402 C725,402 725,171 738,171"/>
+  <path class="line" d="M895,202 L895,215"/>
+  <path class="line" d="M895,356 L895,369"/>
+  <path class="dash" d="M1050,248 C1075,248 1080,248 1098,248"/>
+  <path class="dash" d="M1098,318 C1080,318 1075,325 1052,325"/>
+  <text x="430" y="470" class="s">If the AI fails or is slow: fallback shows the comparison and every raw remark with its source.</text>
+
+  <rect x="390" y="490" width="660" height="140" rx="8" fill="#fff" stroke="#1f5fbf"/>
+  <text x="404" y="513" class="t" font-weight="600">Settings, launcher and log</text>
+  <text x="404" y="536" class="m">config.py   one loader: environment variables / .env, then settings.json</text>
+  <text x="404" y="556" class="m">app.py      starts the server on 127.0.0.1 (free port from 8765), opens the browser</text>
+  <text x="404" y="576" class="m">logs/ai_runs.jsonl   every AI call: input, output, tokens, time (no key)</text>
+  <text x="404" y="596" class="m">tools/evaluate.py    test questions, two models, hand-labelled key</text>
+  <text x="404" y="616" class="m">pipeline.py          the same steps from the command line</text>
+
+  <!-- Arrows from legacy -->
+  <path class="line" d="M312,250 C350,250 350,171 388,171"/>
+  <path class="line" d="M312,435 C350,435 350,180 388,180"/>
+  <path class="dash" d="M312,577 C355,577 355,190 388,190"/>
+
+  <!-- External -->
+  <rect x="1100" y="200" width="270" height="150" rx="10" fill="#fff6e0" stroke="#8a5a00" stroke-width="1.5"/>
+  <text x="1116" y="226" class="h">OpenAI API</text>
+  <text x="1116" y="248" class="s">model gpt-6-luna (switchable in</text>
+  <text x="1116" y="266" class="s">settings: LLM_MODEL)</text>
+  <text x="1116" y="292" class="s">receives: changed items, prices,</text>
+  <text x="1116" y="310" class="s">remarks; no files, no addresses</text>
+  <text x="1116" y="334" class="s">key = the user's own</text>
+
+  <rect x="1100" y="380" width="270" height="110" rx="10" fill="#fff" stroke="#1f5fbf" stroke-width="1.5"/>
+  <text x="1116" y="406" class="h">User's browser</text>
+  <text x="1116" y="428" class="s">http://127.0.0.1:8765</text>
+  <text x="1116" y="448" class="s">pick a product, read the answer,</text>
+  <text x="1116" y="466" class="s">first-run pop-up / Settings</text>
+  <path class="line" d="M1050,402 L1098,430"/>
+
+  <!-- Protection badges -->
+  <circle cx="380" cy="160" r="12" class="badge"/><text x="376" y="164" class="bt">1</text>
+  <circle cx="380" cy="252" r="12" class="badge"/><text x="376" y="256" class="bt">2</text>
+  <circle cx="730" cy="320" r="12" class="badge"/><text x="726" y="324" class="bt">3</text>
+  <circle cx="1088" cy="420" r="12" class="badge"/><text x="1084" y="424" class="bt">4</text>
+  <circle cx="380" cy="536" r="12" class="badge"/><text x="376" y="540" class="bt">5</text>
+
+  <!-- Layouts -->
+  <rect x="30" y="675" width="660" height="260" rx="10" fill="#fff" stroke="#9aa3b2"/>
+  <text x="48" y="702" class="h">Layout A: running from source (developers)</text>
+  <text x="48" y="728" class="m">git clone  →  .venv + pip install -r requirements.txt</text>
+  <text x="48" y="750" class="m">.env (copied from .env.example; gitignored): LLM_API_KEY, LLM_MODEL,</text>
+  <text x="48" y="768" class="m">                       EXPORTS_DIR, COMPANY_DIR</text>
+  <text x="48" y="790" class="m">python -m src.app      → page at 127.0.0.1:8765</text>
+  <text x="48" y="810" class="m">python -m src.pipeline --product 200001 [--ai]</text>
+  <text x="48" y="830" class="m">python -m pytest       (stand-in model, no AI cost)</text>
+  <text x="48" y="852" class="m">logs/ in the project; prompts/ and src/web/static/ from the repo</text>
+  <text x="48" y="880" class="s">Data: the folders named in .env, or sample_data/exports and</text>
+  <text x="48" y="898" class="s">sample_data/company_files.</text>
+
+  <rect x="710" y="675" width="660" height="260" rx="10" fill="#fff" stroke="#9aa3b2"/>
+  <text x="728" y="702" class="h">Layout B: installed (users)</text>
+  <text x="728" y="728" class="m">PriceChangeExplainer-Setup-x.y.z.exe (Inno Setup, per user)</text>
+  <text x="728" y="750" class="m">%LOCALAPPDATA%\Programs\Price Change Explainer\</text>
+  <text x="728" y="768" class="m">   PriceChangeExplainer.exe (PyInstaller: Python + libraries)</text>
+  <text x="728" y="786" class="m">   _internal\src\web\static, prompts, sample_data (read only)</text>
+  <text x="728" y="808" class="m">%APPDATA%\PriceChangeExplainer\settings.json  (key, model,</text>
+  <text x="728" y="826" class="m">   folders)  and  logs\ai_runs.jsonl</text>
+  <text x="728" y="848" class="m">Shortcut → launcher window → browser at 127.0.0.1:&lt;free port&gt;</text>
+  <text x="728" y="880" class="s">No .env, no key and no company data inside the installer. Closing the</text>
+  <text x="728" y="898" class="s">window stops the system; uninstall asks "Also remove my data?" (No).</text>
+
+  <!-- Legend for badges -->
+  <text x="1100" y="520" class="h">Protection points</text>
+  <text x="1100" y="542" class="s">1  file types and size limits;</text>
+  <text x="1116" y="558" class="s">formulas read as values</text>
+  <text x="1100" y="576" class="s">2  remarks judged by code; text that</text>
+  <text x="1116" y="592" class="s">gives orders is never a reason</text>
+  <text x="1100" y="610" class="s">3  every AI reason checked vs data</text>
+  <text x="1100" y="628" class="s">4  127.0.0.1, Host check, page token,</text>
+  <text x="1116" y="644" class="s">CSP; browser sees a masked key</text>
+  <text x="1100" y="662" class="s">5  key only in .env / settings.json</text>
+</svg>
