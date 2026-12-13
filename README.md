@@ -5,7 +5,6 @@ went up or down, how much each one contributes, and what reason each supplier ga
 to the file, sheet and row it came from.
 
 - Author: Munif Haikal
-- Course: EEP Gen AI, Capstone 1, **Scenario 1**
 
 ## Quick start (Windows, one step)
 
